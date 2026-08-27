@@ -5,44 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קרוז ים תיכון 2027 – Legend of the Seas</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
   :root {
-    --accent: #FF6B4A;
-    --accent2: #FFB088;
-    --accent-text: #C23F16;
-    --bg: #F3FAFC;
-    --bg2: #E8F5F8;
+    /* neutral ground -- signage plate & panel */
+    --bg: #F2F5F6;
     --card: #FFFFFF;
-    --text: #0E3A50;
-    --sub: #5C7C8B;
-    --desc: #3F6A7A;
-    --border: #DCEEF2;
-    --time: #FF6B4A;
-    --blue: #0077A8;
-    --green: #0F7A5A;
-    --gold: #8C5A18;
-    --sea: #BFE8ED;
-    --navy: #0B3C53;
-    --navy2: #12617F;
-    --navy3: #1A7FA0;
-    --navtext: #9EC5D6;
-    --radius: 16px;
-    --shadow-sm: 0 1px 3px rgba(11,60,83,0.06), 0 1px 2px rgba(11,60,83,0.05);
-    --shadow-md: 0 4px 14px rgba(11,60,83,0.08), 0 1px 3px rgba(11,60,83,0.06);
-    --shadow-lg: 0 12px 32px rgba(11,60,83,0.12), 0 2px 8px rgba(11,60,83,0.06);
+    --panel-alt: #EBEFF1;
+    --text: #10222E;
+    --sub: #5C6E77;
+    --desc: #3D525C;
+    --border: #D8E0E3;
+    --border-strong: #B7C3C8;
+
+    /* maritime structure */
+    --navy: #0A2E45;
+    --navy2: #0F3F5C;
+    --navy3: #185A80;
+    --navtext: #A9C2D2;
+
+    /* one committed accent: safety signage orange */
+    --accent: #FF7A1A;
+    --accent2: #FFB088;
+    --accent-text: #B04B00;
+    --accent-tint: rgba(255,122,26,0.10);
+
+    /* semantic wayfinding colors */
+    --time: #B04B00;
+    --blue: #0A6FA8;
+    --green: #0E7A4E;
+    --gold: #10222E;
+    --caution: #FFC300;
+
+    --radius: 10px;
+    --radius-sm: 7px;
+    --shadow-sm: 0 1px 2px rgba(10,30,42,0.08), 0 1px 1px rgba(10,30,42,0.06);
+    --shadow-md: 0 6px 16px rgba(10,30,42,0.10), 0 2px 4px rgba(10,30,42,0.07);
+    --shadow-lg: 0 16px 36px rgba(10,30,42,0.16), 0 4px 10px rgba(10,30,42,0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
+  ::selection { background: var(--accent); color: #FFFFFF; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
   body {
-    font-family: 'Heebo', sans-serif;
+    font-family: 'IBM Plex Sans Hebrew', 'Heebo', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
+
+  .icon { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: inline-block; flex-shrink: 0; }
+  .icon-fill-dot { fill: currentColor; stroke: none; }
 
   /* WIDE BACKDROP + CENTERED APP FRAME (tablet/desktop) */
   .app-shell {
@@ -55,17 +72,17 @@
 
   @media (min-width: 640px) {
     body {
-      background: linear-gradient(180deg, #DCF0F4 0%, #EDF7F9 40%, #EDF7F9 100%);
+      background: linear-gradient(180deg, #DEE5E8 0%, #EEF2F3 40%, #EEF2F3 100%);
       padding: 28px 16px;
     }
     .app-shell {
       max-width: 600px;
-      border-radius: 26px;
+      border-radius: 14px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
       min-height: unset;
     }
-    .tab-nav { border-radius: 26px 26px 0 0; }
+    .tab-nav { border-radius: 14px 14px 0 0; }
   }
 
   @media (min-width: 860px) {
@@ -74,113 +91,127 @@
     .addon-grid { grid-template-columns: repeat(4, 1fr); }
   }
 
-  /* TAB NAV */
+  /* TAB NAV -- deck directory board */
   .tab-nav {
     position: sticky; top: 0; z-index: 100;
     background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
     display: flex;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 6px 8px;
-    gap: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--navy3) transparent;
+    padding: 8px 8px 0;
+    gap: 1px;
+    border-bottom: 3px solid var(--accent);
   }
-  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-nav::-webkit-scrollbar { height: 4px; }
+  .tab-nav::-webkit-scrollbar-thumb { background: var(--navy3); border-radius: 4px; }
   .tab-btn {
-    flex: 0 0 auto; padding: 10px 13px;
-    font-family: 'Heebo', sans-serif;
-    font-size: 11.5px; font-weight: 700;
-    color: var(--navtext); background: none; border: none; cursor: pointer;
-    border-radius: 10px;
-    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    white-space: nowrap;
+    flex: 0 0 auto; padding: 8px 12px 9px;
+    font-family: 'IBM Plex Sans Hebrew', sans-serif;
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.2px;
+    color: var(--navtext); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    white-space: nowrap; position: relative; margin-bottom: -3px;
   }
-  .tab-btn:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
-  .tab-btn.active { color: #FFFFFF; background: var(--accent); box-shadow: 0 2px 8px rgba(255,107,74,0.4); }
+  .tab-btn .icon { width: 18px; height: 18px; }
+  .tab-btn:hover { background: rgba(255,255,255,0.06); color: #FFFFFF; }
+  .tab-btn.active { color: #FFFFFF; border-color: var(--accent); }
   @media (hover: hover) {
-    .tab-btn.active:hover { background: var(--accent); }
+    .tab-btn.active:hover { background: rgba(255,255,255,0.04); }
   }
 
   /* PAGES */
   .page { display: none; padding-bottom: 40px; }
-  .page.active { display: block; animation: fadeIn 0.25s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .page.active { display: block; animation: panelIn 0.28s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(5px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  /* HERO */
+  /* HERO -- muster / wayfinding plate */
   .hero {
     background: linear-gradient(160deg, var(--navy3) 0%, var(--navy2) 45%, var(--navy) 100%);
-    padding: 36px 20px 28px; text-align: center;
+    padding: 34px 20px 26px; text-align: center;
     position: relative; overflow: hidden;
   }
   .hero::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.10) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(255,107,74,0.20) 0%, transparent 40%);
+    background: radial-gradient(circle at 12% 15%, rgba(255,255,255,0.08) 0%, transparent 45%);
     pointer-events: none;
   }
-  .hero-flag { font-size: 30px; letter-spacing: 6px; margin-bottom: 10px; position: relative; }
-  .hero h1 { font-size: clamp(22px, 5.5vw, 30px); font-weight: 900; letter-spacing: -0.5px; color: #FFFFFF; position: relative; }
-  .hero p { font-size: 13.5px; color: var(--navtext); margin-top: 6px; position: relative; }
-  .hero-tags { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; position: relative; }
+  .hero::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    border-style: solid; border-width: 0 46px 46px 0; border-color: transparent var(--accent) transparent transparent;
+    opacity: 0.9;
+  }
+  .hero-flag { font-size: 26px; letter-spacing: 8px; margin-bottom: 10px; position: relative; }
+  .hero h1 { font-size: clamp(21px, 5.2vw, 28px); font-weight: 700; letter-spacing: -0.2px; color: #FFFFFF; position: relative; }
+  .hero p { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--navtext); margin-top: 7px; position: relative; letter-spacing: 0.2px; }
+  .hero-tags { display: flex; justify-content: center; gap: 7px; margin-top: 15px; flex-wrap: wrap; position: relative; }
   .tag {
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #FFFFFF; font-size: 11px; font-weight: 600;
-    padding: 5px 12px; border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #FFFFFF; font-size: 10.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: var(--radius-sm);
+    position: relative;
   }
 
-  /* INFO BAR */
+  /* INFO BAR -- ruled instrument panel */
   .info-bar {
     background: var(--card);
-    padding: 16px 20px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
-    border-radius: 0 0 var(--radius) var(--radius);
-    margin: 0 0 4px;
+    padding: 15px 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px;
+    border-top: 1px solid var(--border);
   }
   .info-item { display: flex; flex-direction: column; gap: 3px; }
-  .info-label { font-size: 10px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-  .info-value { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .info-label { font-size: 9.5px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+  .info-value { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.35; font-variant-numeric: tabular-nums; }
   .info-link { font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; }
 
   .disclaimer-bar {
-    margin: 14px 16px 0; background: rgba(255,107,74,0.08); border: 1px solid rgba(255,107,74,0.25);
-    border-radius: 12px; padding: 12px 14px; font-size: 11.5px; color: var(--sub); line-height: 1.55;
+    margin: 14px 16px 0; background: repeating-linear-gradient(135deg, #FFF9E5, #FFF9E5 10px, #FFF3CC 10px, #FFF3CC 20px);
+    border: 1.5px solid var(--caution);
+    border-radius: var(--radius-sm); padding: 12px 14px; font-size: 11.5px; color: var(--sub); line-height: 1.55;
+    display: flex; gap: 9px; align-items: flex-start;
   }
+  .disclaimer-bar .icon { color: #7A5B00; margin-top: 1px; }
   .disclaimer-bar b { color: var(--accent-text); }
 
-  /* SECTION HEADER */
+  /* SECTION HEADER -- directory tag on a ruled rail */
   .section-header {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 9px;
     padding: 22px 20px 12px;
   }
-  .section-flag { font-size: 19px; }
-  .section-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--sub); }
-  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+  .section-flag { width: 26px; height: 26px; border-radius: var(--radius-sm); background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .section-flag .icon { width: 15px; height: 15px; }
+  .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text); white-space: nowrap; }
+  .section-line { flex: 1; height: 0; border-top: 1px dashed var(--border-strong); margin-top: 1px; }
 
   /* DAY CARD */
   .day-card {
     margin: 0 16px 14px;
     background: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-sm);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   @media (hover: hover) {
     .day-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
   }
   .day-header {
-    padding: 14px 16px;
+    padding: 13px 16px;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px;
+    gap: 10px; border-bottom: 1px solid var(--border);
   }
-  .day-header.land { background: linear-gradient(90deg, rgba(0,119,168,0.16), rgba(0,119,168,0.06)); }
-  .day-header.sea  { background: linear-gradient(90deg, rgba(18,97,127,0.16), rgba(18,97,127,0.06)); }
-  .day-header.port { background: linear-gradient(90deg, rgba(255,107,74,0.18), rgba(255,107,74,0.06)); }
-  .day-header.home { background: linear-gradient(90deg, rgba(15,122,90,0.18), rgba(15,122,90,0.06)); }
-  .day-num { font-size: 10.5px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; }
-  .day-date { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 1px; }
-  .day-title { font-size: 12px; font-weight: 700; color: var(--accent-text); text-align: left; max-width: 55%; }
+  .day-header.land { background: var(--blue); }
+  .day-header.sea  { background: var(--navy2); }
+  .day-header.port { background: var(--accent); }
+  .day-header.home { background: var(--green); }
+  .day-header.land, .day-header.sea, .day-header.port, .day-header.home { border-bottom: none; }
+  .day-header .day-num, .day-header .day-date, .day-header .day-title { color: #FFFFFF; }
+  .day-num { font-size: 9.5px; font-weight: 700; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+  .day-date { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); margin-top: 2px; }
+  .day-title { font-size: 12px; font-weight: 700; text-align: left; max-width: 55%; }
 
   /* ACTIVITY ROW */
   .activity {
@@ -188,33 +219,36 @@
     border-top: 1px solid var(--border);
     align-items: flex-start;
   }
-  .act-time { font-size: 12px; font-weight: 800; color: var(--time); white-space: nowrap; min-width: 42px; padding-top: 1px; }
+  .act-time { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--time); white-space: nowrap; min-width: 42px; padding-top: 1px; font-variant-numeric: tabular-nums; }
   .act-content { flex: 1; min-width: 0; }
   .act-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.35; }
   .act-note { font-size: 11.5px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
   .act-note a { color: var(--blue); text-decoration: none; font-weight: 600; }
   .act-badge {
-    background: rgba(255,107,74,0.1); border: 1px solid rgba(255,107,74,0.2);
+    background: var(--accent-tint); border: 1px solid rgba(255,122,26,0.3);
     color: var(--accent-text); font-size: 10px; font-weight: 600;
-    padding: 2px 7px; border-radius: 10px; margin-left: 6px;
+    padding: 2px 7px; border-radius: 5px; margin-left: 6px;
   }
   .act-nav {
-    background: rgba(0,119,168,0.15); border: 1px solid rgba(0,119,168,0.3);
-    color: var(--blue); border-radius: 16px; padding: 5px 10px;
-    font-size: 11px; font-weight: 700; font-family: 'Heebo', sans-serif;
+    background: transparent; border: 1.5px solid var(--blue);
+    color: var(--blue); border-radius: var(--radius-sm); padding: 5px 9px 5px 7px;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Sans Hebrew', sans-serif;
     text-decoration: none; white-space: nowrap; flex-shrink: 0; align-self: center;
-    transition: background 0.15s ease;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  .act-nav:hover { background: rgba(0,119,168,0.28); }
+  .act-nav .icon { width: 12px; height: 12px; }
+  .act-nav:hover { background: var(--blue); color: #FFFFFF; }
 
-  /* NOTES CARD */
+  /* NOTES CARD -- ship's memo */
   .notes-card {
     margin: 0 16px 14px;
-    background: linear-gradient(135deg, rgba(255,107,74,0.09), rgba(255,107,74,0.04));
-    border: 1px solid rgba(255,107,74,0.2);
-    border-radius: var(--radius); padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: var(--radius-sm); padding: 15px 17px;
   }
-  .notes-title { font-size: 12px; font-weight: 800; color: var(--accent-text); margin-bottom: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .notes-title { font-size: 11.5px; font-weight: 700; color: var(--accent-text); margin-bottom: 11px; text-transform: uppercase; letter-spacing: 0.6px; display: flex; align-items: center; gap: 7px; }
+  .notes-title .icon { width: 14px; height: 14px; }
   .note-item { display: flex; gap: 9px; margin-bottom: 8px; font-size: 12px; color: var(--sub); line-height: 1.5; align-items: flex-start; }
   .note-item:last-child { margin-bottom: 0; }
   .note-emoji { flex-shrink: 0; }
@@ -223,60 +257,63 @@
   /* SHIP PAGE */
   .ship-hero {
     background: linear-gradient(160deg, var(--navy3) 0%, var(--navy2) 45%, var(--navy) 100%);
-    padding: 30px 20px; text-align: center; position: relative; overflow: hidden;
+    padding: 28px 20px; text-align: center; position: relative; overflow: hidden;
   }
   .ship-hero::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 85% 15%, rgba(255,255,255,0.10) 0%, transparent 45%);
+    background: radial-gradient(circle at 85% 15%, rgba(255,255,255,0.08) 0%, transparent 45%);
     pointer-events: none;
   }
-  .ship-hero .ship-emoji { font-size: 42px; position: relative; }
-  .ship-hero h2 { font-size: clamp(19px, 4.5vw, 24px); font-weight: 900; margin-top: 9px; color: #FFFFFF; position: relative; }
-  .ship-hero p { font-size: 12.5px; color: var(--navtext); margin-top: 5px; position: relative; }
+  .ship-hero .ship-emoji { position: relative; width: 38px; height: 38px; color: #FFFFFF; display: inline-flex; }
+  .ship-hero .ship-emoji .icon { width: 100%; height: 100%; stroke-width: 1.4; }
+  .ship-hero h2 { font-size: clamp(18px, 4.3vw, 22px); font-weight: 700; margin-top: 9px; color: #FFFFFF; position: relative; }
+  .ship-hero p { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 500; color: var(--navtext); margin-top: 5px; position: relative; }
   .stat-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
     margin: 16px;
   }
   .stat-box {
-    background: var(--card); border-radius: 14px;
-    padding: 14px 6px; text-align: center;
+    background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--navy2); border-radius: var(--radius-sm);
+    padding: 12px 6px; text-align: center;
     transition: transform 0.15s ease;
   }
   @media (hover: hover) { .stat-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
-  .stat-num { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .stat-num { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
   .stat-label { font-size: 9px; color: var(--sub); margin-top: 4px; line-height: 1.35; font-weight: 500; }
 
-  .ship-card { margin: 0 16px 12px; background: var(--card); border-radius: var(--radius); overflow: hidden; padding: 16px 18px; }
+  .ship-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; padding: 16px 18px; }
   .ship-card-header { display: flex; gap: 11px; align-items: center; margin-bottom: 8px; }
   .ship-emoji-sm { font-size: 23px; flex-shrink: 0; }
   .ship-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
   .ship-sub { font-size: 11px; color: var(--sub); margin-top: 1px; }
   .ship-desc { font-size: 12.5px; color: var(--desc); line-height: 1.65; }
   .ship-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
-  .ship-tag { font-size: 10px; font-weight: 600; color: var(--blue); background: rgba(0,119,168,0.12); border: 1px solid rgba(0,119,168,0.25); padding: 3px 8px; border-radius: 10px; }
+  .ship-tag { font-size: 10px; font-weight: 600; color: var(--blue); background: rgba(10,111,168,0.1); border: 1px solid rgba(10,111,168,0.25); padding: 3px 8px; border-radius: var(--radius-sm); }
 
   /* NEIGHBORHOOD DETAIL CARD */
-  .nb-card { margin: 0 16px 12px; background: var(--card); border-radius: var(--radius); padding: 16px 18px; }
-  .nb-label { font-size: 10px; font-weight: 800; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.8px; }
-  .nb-name { font-size: 16.5px; font-weight: 800; color: var(--text); margin-top: 4px; }
-  .nb-deck { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  .nb-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .nb-label { font-size: 10px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.8px; }
+  .nb-name { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .nb-deck { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--sub); margin-top: 3px; }
   .nb-desc { font-size: 12.5px; color: var(--desc); line-height: 1.65; margin-top: 9px; }
   .nb-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
-  .nb-list-item { font-size: 11.5px; color: var(--text); background: rgba(11,60,83,0.04); border-radius: 9px; padding: 7px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nb-list-item { font-size: 11.5px; color: var(--text); background: var(--panel-alt); border-radius: var(--radius-sm); padding: 7px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .nb-list-item::after { content: '●'; color: var(--accent); font-size: 8px; }
-  .nb-audience { display: inline-block; margin-top: 11px; font-size: 10px; font-weight: 700; color: var(--green); background: rgba(30,158,119,0.12); border: 1px solid rgba(30,158,119,0.3); padding: 4px 10px; border-radius: 10px; }
+  .nb-audience { display: inline-block; margin-top: 11px; font-size: 10px; font-weight: 700; color: var(--green); background: rgba(14,122,78,0.1); border: 1px solid rgba(14,122,78,0.3); padding: 4px 10px; border-radius: var(--radius-sm); }
 
-  /* GENERIC PAGE HEADER (used by several tabs) */
-  .calc-header { text-align: center; padding: 28px 20px 12px; }
-  .calc-header h2 { font-size: clamp(18px, 4.5vw, 22px); font-weight: 900; }
-  .calc-header p { font-size: 12.5px; color: var(--sub); margin-top: 6px; line-height: 1.55; }
+  /* GENERIC PAGE HEADER (used by several tabs) -- signage index plate */
+  .calc-header { text-align: center; padding: 26px 20px 14px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; }
+  .calc-header .head-icon { width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .calc-header .head-icon .icon { width: 19px; height: 19px; }
+  .calc-header h2 { font-size: clamp(17px, 4.2vw, 20px); font-weight: 700; }
+  .calc-header p { font-size: 12.5px; color: var(--sub); margin-top: 6px; line-height: 1.55; max-width: 46ch; }
 
   /* ADD-ON CALCULATOR (paid tab) */
   .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   .addon-label { font-size: 11px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 5px; }
   .addon-input {
-    width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border);
-    font-family: 'Heebo', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); background: var(--bg);
+    width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); background: var(--panel-alt);
     transition: border-color 0.15s ease;
   }
   .addon-input:focus { outline: none; border-color: var(--accent); }
@@ -286,16 +323,16 @@
   .addon-item-text { flex: 1; min-width: 0; }
   .addon-item-name { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); }
   .addon-item-note { display: block; font-size: 10.5px; color: var(--sub); margin-top: 2px; }
-  .addon-item-val { font-size: 12.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
-  .addon-total-row { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, rgba(140,90,24,0.1), rgba(140,90,24,0.04)); display: flex; justify-content: space-between; align-items: baseline; }
-  .addon-total-label { font-size: 13px; font-weight: 700; color: var(--text); }
-  .addon-total-val { font-size: 21px; font-weight: 900; color: var(--gold); }
+  .addon-item-val { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--accent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .addon-total-row { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--navy); display: flex; justify-content: space-between; align-items: baseline; }
+  .addon-total-label { font-size: 12.5px; font-weight: 600; color: var(--navtext); }
+  .addon-total-val { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
 
   /* PRICE CARD (paid tab) */
-  .price-card { margin: 0 16px 12px; background: var(--card); border-radius: var(--radius); padding: 16px 18px; }
+  .price-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
   .price-card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 10px; margin-bottom: 5px; }
   .price-name { font-size: 14px; font-weight: 700; color: var(--text); flex: 1 1 160px; min-width: 0; line-height: 1.4; }
-  .price-tag { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; background: rgba(140,90,24,0.08); padding: 2px 9px; border-radius: 8px; }
+  .price-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--accent-text); white-space: nowrap; background: var(--accent-tint); padding: 2px 8px; border-radius: var(--radius-sm); font-variant-numeric: tabular-nums; }
   .price-desc { font-size: 12.5px; color: var(--desc); line-height: 1.65; margin-top: 5px; }
   .price-total { font-size: 10.5px; color: var(--sub); margin-top: 8px; font-weight: 600; }
 
@@ -304,70 +341,102 @@
   .free-item:first-of-type { border-top: none; }
   .free-item-name { font-size: 12.5px; font-weight: 600; color: var(--text); flex: 1 1 160px; min-width: 0; }
   .free-item-note { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
-  .free-badge { font-size: 10px; font-weight: 700; color: var(--green); background: rgba(30,158,119,0.12); border: 1px solid rgba(30,158,119,0.3); padding: 3px 9px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .free-badge { font-size: 10px; font-weight: 700; color: var(--green); background: rgba(14,122,78,0.1); border: 1px solid rgba(14,122,78,0.3); padding: 3px 9px; border-radius: var(--radius-sm); white-space: nowrap; flex-shrink: 0; }
 
-  /* DECK SWITCHER */
-  .deck-switcher { display: flex; gap: 7px; padding: 16px 16px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .deck-switcher::-webkit-scrollbar { display: none; }
+  /* DECK SWITCHER -- deck-number plates */
+  .deck-switcher { display: flex; gap: 6px; padding: 16px 16px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .deck-switcher::-webkit-scrollbar { height: 4px; }
   .deck-btn {
-    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
-    background: var(--card); border: 1.5px solid var(--border); color: var(--text);
-    font-family: 'Heebo', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer;
-    transition: all 0.15s ease;
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: var(--radius-sm);
+    background: var(--card); border: 1.5px solid var(--border-strong); color: var(--text);
+    font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px; cursor: pointer;
+    transition: all 0.15s ease; font-variant-numeric: tabular-nums;
   }
   .deck-btn:hover { border-color: var(--accent2); }
-  .deck-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); box-shadow: 0 2px 8px rgba(255,107,74,0.35); }
-  .deck-panel { margin: 12px 16px 16px; background: var(--card); border-radius: var(--radius); padding: 18px; min-height: 140px; }
-  .deck-panel-title { font-size: 18px; font-weight: 900; color: var(--gold); }
-  .deck-panel-sub { font-size: 11.5px; color: var(--sub); margin-top: 4px; line-height: 1.55; }
+  .deck-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); box-shadow: 0 2px 8px rgba(255,122,26,0.35); }
+  .deck-panel { margin: 12px 16px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; min-height: 140px; }
+  .deck-panel-title { font-size: 17px; font-weight: 700; color: var(--text); }
+  .deck-panel-sub { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--sub); margin-top: 4px; line-height: 1.55; }
   .deck-panel-list { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
-  .deck-panel-item { font-size: 12px; color: var(--text); background: rgba(11,60,83,0.04); border-radius: 9px; padding: 9px 11px; }
+  .deck-panel-item { font-size: 12px; color: var(--text); background: var(--panel-alt); border-radius: var(--radius-sm); padding: 9px 11px; }
 
   /* PORT CARD */
-  .port-card { margin: 0 16px 14px; background: var(--card); border-radius: var(--radius); overflow: hidden; }
-  .port-card-header { padding: 14px 16px; background: linear-gradient(90deg, rgba(255,107,74,0.18), rgba(255,107,74,0.06)); }
-  .port-card-title { font-size: 15px; font-weight: 800; color: var(--text); }
-  .port-card-sub { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  .port-card { margin: 0 16px 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .port-card-header { padding: 14px 16px; background: var(--navy); }
+  .port-card-title { font-size: 14.5px; font-weight: 700; color: #FFFFFF; }
+  .port-card-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--navtext); margin-top: 3px; }
   .port-card-body { padding: 13px 16px; }
-  .port-opt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 8px 0; border-top: 1px dashed rgba(11,60,83,0.12); }
+  .port-opt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 8px 0; border-top: 1px dashed var(--border-strong); }
   .port-opt:first-of-type { border-top: none; }
   .port-opt-name { font-size: 12px; color: var(--text); font-weight: 600; flex: 1 1 140px; min-width: 0; }
-  .port-opt-price { font-size: 11.5px; color: var(--gold); font-weight: 700; white-space: nowrap; }
-  .port-rec { margin-top: 11px; background: rgba(30,158,119,0.08); border: 1px solid rgba(30,158,119,0.25); border-radius: 12px; padding: 10px 13px; font-size: 11.5px; color: #0F6B4E; line-height: 1.55; }
+  .port-opt-price { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--accent-text); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .port-rec { margin-top: 11px; background: rgba(14,122,78,0.07); border: 1px solid rgba(14,122,78,0.25); border-radius: var(--radius-sm); padding: 10px 13px; font-size: 11.5px; color: #0B5E3D; line-height: 1.55; }
   .port-rec b { color: var(--green); }
 
   /* PRACTICAL INFO PAGE */
-  .info-card { margin: 0 16px 12px; background: var(--card); border-radius: var(--radius); padding: 16px 18px; }
+  .info-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
   .info-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-  .info-card-emoji { font-size: 19px; }
-  .info-card-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .info-card-emoji { width: 30px; height: 30px; border-radius: var(--radius-sm); background: var(--panel-alt); color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .info-card-emoji .icon { width: 16px; height: 16px; }
+  .info-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
   .info-card-body { font-size: 12.5px; color: var(--desc); line-height: 1.75; }
   .info-card-body a { color: var(--blue); text-decoration: none; font-weight: 600; }
   .info-card-body ul { padding-right: 17px; margin-top: 5px; }
   .info-card-body li { margin-bottom: 4px; }
 
-  /* soft elevation so white cards read distinct from the pale sea-foam page background */
-  .day-card, .ship-card, .nb-card, .price-card, .port-card, .info-card, .stat-box, .deck-panel, .deck-btn, .info-bar {
-    box-shadow: var(--shadow-sm);
-  }
-
-  footer { text-align: center; padding: 24px 20px; font-size: 11px; color: var(--sub); background: var(--card); }
+  footer { text-align: center; padding: 22px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.3px; color: var(--sub); background: var(--card); border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
+<!-- THESIS: reframe the trip planner as the ship's own wayfinding signage, not a soft rounded consumer-app template.
+     OWN-WORLD: white/grey industrial ground, maritime navy structure, one safety-orange accent; IBM Plex Sans Hebrew for text, IBM Plex Mono for every numeral/time/price; drawn stroke pictograms per tab/section; deck-number-plate roundels; dashed ruled dividers; riveted-plate hero and tag chips.
+     STORY: mid-trip on a phone, the family reads this like a corridor sign -- today's port, the right deck, the exact cost -- in the ship's own visual language.
+     FIRST VIEWPORT: navy muster-plate hero (engraved white headline, mono date/route subtitle, bolted tag row, safety-orange corner mark) over a ruled mono instrument info-bar and an icon+label directory-board tab rail.
+     FORM: direction #2 of 7 grounded candidates (Deck Wayfinding & Signage System), user-locked over the assigned brass-instrument-panel direction; seed key 5af8d393.
+     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance. -->
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.6" class="icon-fill-dot"/><path d="M6.5 18c2-2.5 3-4.5 3.5-6.5.5-2 1.5-3 3-3s2.3 1 2.3 2.4c0 2-2.2 2.6-2.2 2.6M15 12l3-3M18 9l1.5 1.5M18 9l-1.2-1.2" stroke-dasharray="0"/><path d="M14.5 5.5l4 1-1 4z"/></symbol>
+<symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15h16l-2 5H6z"/><path d="M6 15V8h5l4 4"/><path d="M9 8V4h2v4"/><path d="M2 19c1.2 1 2.4 1 3.6 0s2.4-1 3.6 0 2.4 1 3.6 0 2.4-1 3.6 0 2.4 1 3.6 0"/></symbol>
+<symbol id="i-deck" viewBox="0 0 24 24"><path d="M3 5h18M3 9h14M3 13h18M3 17h10"/><circle cx="19" cy="9" r="1.3" class="icon-fill-dot"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1.8"/><path d="M3 10.5h18"/><path d="M6 15h4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 13.5l7-1.8 5.3-7.4c.5-.7 1.5-.8 2-.1.3.4.4 1 .2 1.5l-3 7.4 4 .8 2-2 1.4.6-1.4 3.4-4 1.4-3.4 1.4-.6-1.4 2-2-.8-4-7.4 3c-.5.2-1.1.1-1.5-.2-.7-.5-.6-1.5.1-2z"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 15h18"/><path d="M3 18v2M21 18v2"/><rect x="5" y="10" width="6" height="3.2" rx="1"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="1.8"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M8.5 13l2.2 2.2L15.8 10"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><circle cx="12" cy="8" r="0.4" class="icon-fill-dot" stroke-width="2.6"/></symbol>
+<symbol id="i-island" viewBox="0 0 24 24"><circle cx="18" cy="6" r="2"/><path d="M2 18c2-4 5-7 9-7s6 3 8 4M4 20c3-3 6-5 10-5s5 2 8 3"/></symbol>
+<symbol id="i-restaurant" viewBox="0 0 24 24"><path d="M6 3v8M4 3v5a2 2 0 0 0 4 0V3M6 11v10"/><path d="M17 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9"/></symbol>
+<symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 16c1.3 1 2.6 1 3.9 0s2.6-1 3.9 0 2.6 1 3.9 0 2.6-1 3.9 0M3 20c1.3 1 2.6 1 3.9 0s2.6-1 3.9 0 2.6 1 3.9 0 2.6-1 3.9 0"/><circle cx="14" cy="6" r="3"/></symbol>
+<symbol id="i-spotlight" viewBox="0 0 24 24"><path d="M4 3l7 7M20 3l-7 7"/><path d="M6 21l6-11 6 11z"/><circle cx="12" cy="10" r="1.4" class="icon-fill-dot"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M7 6.5h10"/><circle cx="7.5" cy="12" r="0.9" class="icon-fill-dot"/><circle cx="12" cy="12" r="0.9" class="icon-fill-dot"/><circle cx="16.5" cy="12" r="0.9" class="icon-fill-dot"/><circle cx="7.5" cy="16" r="0.9" class="icon-fill-dot"/><circle cx="12" cy="16" r="0.9" class="icon-fill-dot"/><circle cx="16.5" cy="16" r="0.9" class="icon-fill-dot"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.7"/><circle cx="16.5" cy="16.5" r="2.7"/></symbol>
+<symbol id="i-cocktail" viewBox="0 0 24 24"><path d="M4 4h16l-8 9-8-9z"/><path d="M12 13v7M8 20h8"/><circle cx="9" cy="7" r="1" class="icon-fill-dot"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9c5-4.5 13-4.5 18 0"/><path d="M6.3 12.6c3.4-3 8-3 11.4 0"/><path d="M9.6 16.1c1.7-1.4 3.1-1.4 4.8 0"/><circle cx="12" cy="19" r="1" class="icon-fill-dot"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 8 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-8z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+<symbol id="i-taxi" viewBox="0 0 24 24"><path d="M4 16v-3.5l1.8-4.2A2 2 0 0 1 7.7 7h8.6a2 2 0 0 1 1.9 1.3L20 12.5V16"/><path d="M4 16h16M4 16v2.5M20 16v2.5"/><circle cx="7.5" cy="16" r="1.6"/><circle cx="16.5" cy="16" r="1.6"/></symbol>
+<symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="9" r="2.6"/><path d="M8.5 16.5h7"/></symbol>
+<symbol id="i-suitcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M12 7v13"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/><path d="M9 6h6"/></symbol>
+<symbol id="i-lifering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-1-.8-2-1-3-1-2.2 0-4 2-4 4.5s1.8 4.5 4 4.5c1 0 2-.2 3-1M8.5 11h5.5M8.5 13.5h5.5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="0.4" class="icon-fill-dot" stroke-width="2.6"/></symbol>
+</defs>
+</svg>
 <div class="app-shell">
 
 <nav class="tab-nav">
-  <button class="tab-btn active" onclick="switchTab('trip',this)">🗓️ מסלול</button>
-  <button class="tab-btn" onclick="switchTab('ship',this)">🚢 הספינה</button>
-  <button class="tab-btn" onclick="switchTab('decks',this)">🗺️ סיפונים</button>
-  <button class="tab-btn" onclick="switchTab('free',this)">✅ בחינם</button>
-  <button class="tab-btn" onclick="switchTab('paid',this)">💳 בתשלום</button>
-  <button class="tab-btn" onclick="switchTab('ports',this)">📍 בנמלים</button>
-  <button class="tab-btn" onclick="switchTab('flights',this)">🛫 הגעה לנמל</button>
-  <button class="tab-btn" onclick="switchTab('hotels',this)">🏨 מלונות</button>
-  <button class="tab-btn" onclick="switchTab('checklist',this)">✅ צ'ק-ליסט</button>
-  <button class="tab-btn" onclick="switchTab('info',this)">ℹ️ מידע מעשי</button>
+  <button class="tab-btn active" onclick="switchTab('trip',this)"><svg class="icon"><use href="#i-route"/></svg>מסלול</button>
+  <button class="tab-btn" onclick="switchTab('ship',this)"><svg class="icon"><use href="#i-ship"/></svg>הספינה</button>
+  <button class="tab-btn" onclick="switchTab('decks',this)"><svg class="icon"><use href="#i-deck"/></svg>סיפונים</button>
+  <button class="tab-btn" onclick="switchTab('free',this)"><svg class="icon"><use href="#i-check"/></svg>בחינם</button>
+  <button class="tab-btn" onclick="switchTab('paid',this)"><svg class="icon"><use href="#i-card"/></svg>בתשלום</button>
+  <button class="tab-btn" onclick="switchTab('ports',this)"><svg class="icon"><use href="#i-pin"/></svg>בנמלים</button>
+  <button class="tab-btn" onclick="switchTab('flights',this)"><svg class="icon"><use href="#i-plane"/></svg>הגעה לנמל</button>
+  <button class="tab-btn" onclick="switchTab('hotels',this)"><svg class="icon"><use href="#i-bed"/></svg>מלונות</button>
+  <button class="tab-btn" onclick="switchTab('checklist',this)"><svg class="icon"><use href="#i-clipboard"/></svg>צ'ק-ליסט</button>
+  <button class="tab-btn" onclick="switchTab('info',this)"><svg class="icon"><use href="#i-info"/></svg>מידע מעשי</button>
 </nav>
 
 <!-- ===== TRIP PAGE ===== -->
@@ -400,7 +469,7 @@
   </div>
 
   <div class="disclaimer-bar">
-    ⚠️ <b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. הטיסות עודכנו מהזמנת איסתא בפועל (פנייה #1507941). ימי ברצלונה והמלונות עדיין <b>שלד לדוגמה</b> — יש להשלים לפי ההזמנה הסופית.
+    <svg class="icon"><use href="#i-warn"/></svg><div><b>לתשומת לב:</b> תאריכי השיט (4–11/7/27) והנמלים מבוססים על המסלול הרשמי שפורסם ל-Legend of the Seas. הטיסות עודכנו מהזמנת איסתא בפועל (פנייה #1507941). ימי ברצלונה והמלונות עדיין <b>שלד לדוגמה</b> — יש להשלים לפי ההזמנה הסופית.</div>
   </div>
 
   <div class="notes-card" style="margin-top:12px;">
@@ -441,7 +510,7 @@
         <div class="act-name">נחיתה בברצלונה (BCN)</div>
         <div class="act-note">4 נוסעים: אבינועם, רינת, שירן ורומי יוסובוביץ</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Barcelona+El+Prat+Airport" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Barcelona+El+Prat+Airport" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">--:--</div>
@@ -456,7 +525,7 @@
         <div class="act-name">טיול ברובע גותי / לה רמבלה</div>
         <div class="act-note">התאוששות מהטיסה + ארוחת ערב ראשונה</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=La+Rambla+Barcelona" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=La+Rambla+Barcelona" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
   </div>
 
@@ -471,7 +540,7 @@
         <div class="act-name"><span class="act-badge">אופציה</span> סגרדה פמיליה</div>
         <div class="act-note">מומלץ להזמין כרטיסים מראש באתר הרשמי</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Sagrada+Familia" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Sagrada+Familia" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">13:00</div>
@@ -479,7 +548,7 @@
         <div class="act-name">פארק גואל</div>
         <div class="act-note">נוף פנורמי על העיר, יצירת גאודי</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Park+Guell" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Park+Guell" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">17:00</div>
@@ -487,13 +556,13 @@
         <div class="act-name">חוף ברצלונטה + טאפאס</div>
         <div class="act-note">זמן חופשי לפני עליית מחר לספינה</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Barceloneta+Beach" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Barceloneta+Beach" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
   </div>
 
   <!-- CRUISE -->
   <div class="section-header">
-    <span class="section-flag">🚢</span>
+    <span class="section-flag"><svg class="icon"><use href="#i-ship"/></svg></span>
     <span class="section-title">על הספינה – Legend of the Seas</span>
     <div class="section-line"></div>
   </div>
@@ -509,7 +578,7 @@
         <div class="act-name">צ'ק-אין בטרמינל</div>
         <div class="act-note">Moll Adossat · יש להגיע עם דרכונים ואישור עלייה מודפס/דיגיטלי</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Moll+Adossat+Barcelona" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Moll+Adossat+Barcelona" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">13:00</div>
@@ -672,7 +741,7 @@
         <div class="act-name">יום חופשי בעיר</div>
         <div class="act-note">קניות אחרונות / קמפ נואו / שוק בוקריה</div>
       </div>
-      <a class="act-nav" href="https://waze.com/ul?q=Mercat+de+la+Boqueria" target="_blank">וויז</a>
+      <a class="act-nav" href="https://waze.com/ul?q=Mercat+de+la+Boqueria" target="_blank"><svg class="icon"><use href="#i-pin"/></svg>וויז</a>
     </div>
     <div class="activity">
       <div class="act-time">19:30</div>
@@ -710,7 +779,7 @@
 <!-- ===== SHIP PAGE ===== -->
 <div id="page-ship" class="page">
   <div class="ship-hero">
-    <div class="ship-emoji">🚢</div>
+    <div class="ship-emoji"><svg class="icon"><use href="#i-ship"/></svg></div>
     <h2>Legend of the Seas</h2>
     <p>Royal Caribbean International · ספינת Icon Class · הושקה 2026</p>
   </div>
@@ -735,7 +804,7 @@
   </div>
 
   <div class="section-header">
-    <span class="section-flag">🏝️</span>
+    <span class="section-flag"><svg class="icon"><use href="#i-island"/></svg></span>
     <span class="section-title">שכונות הספינה</span>
     <div class="section-line"></div>
   </div>
@@ -824,7 +893,7 @@
   </div>
 
   <div class="section-header">
-    <span class="section-flag">🍽️</span>
+    <span class="section-flag"><svg class="icon"><use href="#i-restaurant"/></svg></span>
     <span class="section-title">מסעדות עיקריות</span>
     <div class="section-line"></div>
   </div>
@@ -841,7 +910,7 @@
   </div>
 
   <div class="section-header">
-    <span class="section-flag">🛏️</span>
+    <span class="section-flag"><svg class="icon"><use href="#i-bed"/></svg></span>
     <span class="section-title">סוגי תאים</span>
     <div class="section-line"></div>
   </div>
@@ -864,7 +933,8 @@
 <!-- ===== DECKS PAGE ===== -->
 <div id="page-decks" class="page">
   <div class="calc-header">
-    <h2>🗺️ מפת הסיפונים</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-deck"/></svg></div>
+    <h2>מפת הסיפונים</h2>
     <p>20 סיפונים, 18 מתוכם עם גישה לנוסעים. לחצו על מספר סיפון כדי לראות מה נמצא בו.</p>
   </div>
 
@@ -872,18 +942,19 @@
   <div class="deck-panel" id="deckPanel"></div>
 
   <div class="disclaimer-bar" style="margin:0 16px 16px;">
-    ⚠️ מפת הסיפונים המדויקת עשויה להשתנות מעט. יש לבדוק את התרשים הרשמי באפליקציית Royal Caribbean סמוך להפלגה.
+    <svg class="icon"><use href="#i-warn"/></svg><div>מפת הסיפונים המדויקת עשויה להשתנות מעט. יש לבדוק את התרשים הרשמי באפליקציית Royal Caribbean סמוך להפלגה.</div>
   </div>
 </div>
 
 <!-- ===== FREE PAGE ===== -->
 <div id="page-free" class="page">
   <div class="calc-header">
-    <h2>✅ כלול בחינם במחיר הקרוז</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h2>כלול בחינם במחיר הקרוז</h2>
     <p>כל מה שאפשר ליהנות ממנו ללא תשלום נוסף, פשוט כי עליתם על הספינה</p>
   </div>
 
-  <div class="section-header"><span class="section-flag">🍽️</span><span class="section-title">מסעדות ואוכל</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-restaurant"/></svg></span><span class="section-title">מסעדות ואוכל</span><div class="section-line"></div></div>
   <div class="ship-card">
     <div class="free-item"><div><div class="free-item-name">Main Dining Room</div><div class="free-item-note">ארוחת ערב מלאה עם מלצור קבוע, 2 מושבים או Dine My Way</div></div><span class="free-badge">כלול</span></div>
     <div class="free-item"><div><div class="free-item-name">Windjammer Marketplace</div><div class="free-item-note">בופה ראשי – בוקר, צהריים וערב</div></div><span class="free-badge">כלול</span></div>
@@ -894,7 +965,7 @@
     <div class="free-item"><div><div class="free-item-name">שירות חדרים בסיסי</div><div class="free-item-note">תפריט מצומצם ללא תוספת תשלום</div></div><span class="free-badge">כלול</span></div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🎢</span><span class="section-title">בריכות ואטרקציות</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-pool"/></svg></span><span class="section-title">בריכות ואטרקציות</span><div class="section-line"></div></div>
   <div class="ship-card">
     <div class="free-item"><div><div class="free-item-name">כל הבריכות והג'קוזים</div><div class="free-item-note">Royal Bay Pool, Cove Pool, Chill Island ועוד</div></div><span class="free-badge">כלול</span></div>
     <div class="free-item"><div><div class="free-item-name">Category 6 Waterpark</div><div class="free-item-note">6 מגלשות מים – שימוש חופשי</div></div><span class="free-badge">כלול</span></div>
@@ -903,7 +974,7 @@
     <div class="free-item"><div><div class="free-item-name">חדר כושר (Vitality Gym)</div><div class="free-item-note">חדר משקולות ומכשירים – שיעורי בוטיק בתשלום</div></div><span class="free-badge">כלול</span></div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🎭</span><span class="section-title">בידור ומופעים</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-spotlight"/></svg></span><span class="section-title">בידור ומופעים</span><div class="section-line"></div></div>
   <div class="ship-card">
     <div class="free-item"><div><div class="free-item-name">מופע Royal Theater</div><div class="free-item-note">הצגה בסגנון ברודוויי – נדרשת הזמנת מקום מראש באפליקציה</div></div><span class="free-badge">כלול</span></div>
     <div class="free-item"><div><div class="free-item-name">מופע AquaTheater</div><div class="free-item-note">צלילות ואקרובטיקה ב-AquaDome</div></div><span class="free-badge">כלול</span></div>
@@ -922,11 +993,12 @@
 <!-- ===== PAID PAGE ===== -->
 <div id="page-paid" class="page">
   <div class="calc-header">
-    <h2>💳 בתשלום נוסף</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-card"/></svg></div>
+    <h2>בתשלום נוסף</h2>
     <p>מחירים משוערים לפי מחקר עדכני (2026) – עשויים להשתנות לפי תאריך ומדיניות תמחור דינמית של החברה. כדאי להשוות מחיר גם דרך אתר/אפליקציית Royal Caribbean מראש (הזמנה מוקדמת = הנחה של 10–40%).</p>
   </div>
 
-  <div class="section-header"><span class="section-flag">🧮</span><span class="section-title">מחשבון תוספות</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-calc"/></svg></span><span class="section-title">מחשבון תוספות</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="addon-grid">
       <div>
@@ -946,14 +1018,14 @@
     <div class="price-total">* הערכה בלבד, לא כולל מחיר ההפלגה הבסיסי עצמו. סמנו/בטלו שורות לפי מה שרלוונטי לכם.</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🎩</span><span class="section-title">טיפ יומי לצוות (כמעט בלתי נמנע)</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-percent"/></svg></span><span class="section-title">טיפ יומי לצוות (כמעט בלתי נמנע)</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">Gratuities</span><span class="price-tag">~$18–20 / יום / נוסע</span></div>
     <div class="price-desc">מחויב אוטומטית לחשבון הספינה של כל נוסע (כולל ילדים), אלא אם משלמים מראש או מבטלים ידנית בדלפק שירות האורחים. מכסה את צוות המסעדות, חדרי האוכל וחדרי המלון.</div>
     <div class="price-total">ל-7 לילות, 4 נוסעים: כ-$500–560 למשפחה</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🍸</span><span class="section-title">חבילות משקאות</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-cocktail"/></svg></span><span class="section-title">חבילות משקאות</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">Deluxe Beverage Package</span><span class="price-tag">$70–125 / יום</span></div>
     <div class="price-desc">אלכוהול (עד $14 לדרינק), קוקטיילים, בירה, יין, וכל המשקאות הלא-אלכוהוליים כולל קפה ספיישל. + 18% טיפ אוטומטי.</div>
@@ -965,14 +1037,14 @@
     <div class="price-total">ל-7 לילות בים: כ-$200–280 לנוסע</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">📶</span><span class="section-title">אינטרנט (VOOM)</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-wifi"/></svg></span><span class="section-title">אינטרנט (VOOM)</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">Voom Surf + Stream</span><span class="price-tag">$20–30 / יום</span></div>
     <div class="price-desc">מכשיר אחד, מחיר זול יותר ברכישה מראש (Cruise Planner); באונליין על הספינה עצמה יכול להגיע גם ל-$38–40 ליום. חבילה למספר מכשירים – בהנחה יחסית.</div>
     <div class="price-total">ל-7 לילות: כ-$140–280 למכשיר</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🍽️</span><span class="section-title">מסעדות ספיישל דיינינג</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-restaurant"/></svg></span><span class="section-title">מסעדות ספיישל דיינינג</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">Chops Grille (סטייקים)</span><span class="price-tag">$25–65</span></div>
     <div class="price-desc">צהריים ~$25–30 · ארוחת ערב ~$50–65 (זול יותר ברכישה מראש). + 18% טיפ.</div>
@@ -990,7 +1062,7 @@
     <div class="price-desc">3 ארוחות ~$80–150 · חבילה ללא הגבלה לכל השיט ~$180–350+ לנוסע.</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🎮</span><span class="section-title">אטרקציות ופעילויות בתשלום</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-ticket"/></svg></span><span class="section-title">אטרקציות ופעילויות בתשלום</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">חדר בריחה (Escape Room)</span><span class="price-tag">$8.99–19.99</span></div>
     <div class="price-desc">ילדים עד 15: $8.99 · מבוגרים: $19.99 לאדם.</div>
@@ -1021,7 +1093,8 @@
 <!-- ===== PORTS RECOMMENDATIONS PAGE ===== -->
 <div id="page-ports" class="page">
   <div class="calc-header">
-    <h2>📍 מה כדאי לעשות בכל נמל</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-pin"/></svg></div>
+    <h2>מה כדאי לעשות בכל נמל</h2>
     <p>המלצות ותמחור משוער לכל תחנה במסלול – טיול מאורגן מול טיול עצמאי</p>
   </div>
 
@@ -1088,7 +1161,8 @@
 <!-- ===== FLIGHTS / GETTING TO PORT PAGE ===== -->
 <div id="page-flights" class="page">
   <div class="calc-header">
-    <h2>🛫 הגעה לנמל</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-plane"/></svg></div>
+    <h2>הגעה לנמל</h2>
     <p>פרטי הטיסות בפועל (איסתא/Beyond, פנייה #1507941) ואיך מגיעים מהשדה לספינה ובחזרה</p>
   </div>
 
@@ -1117,7 +1191,7 @@
     </div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🚕</span><span class="section-title">שדה תעופה ↔ עיר ↔ נמל</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-taxi"/></svg></span><span class="section-title">שדה תעופה ↔ עיר ↔ נמל</span><div class="section-line"></div></div>
   <div class="price-card">
     <div class="price-card-header"><span class="price-name">שדה (BCN) → מרכז העיר</span><span class="price-tag">€6–40</span></div>
     <div class="price-desc">Aerobus (ישיר לפלאסה קטלוניה) ~€6–11 לכיוון · מטרו קו L9 עם תוספת שדה ~€5.50 · מונית קבועה לעיר ~€35–40, כ-25–30 דק'.</div>
@@ -1145,15 +1219,16 @@
 <!-- ===== HOTELS PAGE ===== -->
 <div id="page-hotels" class="page">
   <div class="calc-header">
-    <h2>🏨 מלונות בברצלונה</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-bed"/></svg></div>
+    <h2>מלונות בברצלונה</h2>
     <p>עדיין לא הוזמן מלון בפועל — אלו המלצות לאזורים ולדוגמאות מלונות. יש להשלים לאחר ההזמנה.</p>
   </div>
 
   <div class="disclaimer-bar" style="margin:0 16px 16px;">
-    ⚠️ <b>שלד לדוגמה:</b> אין עדיין הזמנת מלון בפועל. מומלץ להזמין ~3–4 חודשים מראש (יולי הוא עונת שיא).
+    <svg class="icon"><use href="#i-warn"/></svg><div><b>שלד לדוגמה:</b> אין עדיין הזמנת מלון בפועל. מומלץ להזמין ~3–4 חודשים מראש (יולי הוא עונת שיא).</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">📍</span><span class="section-title">אזורים מומלצים</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-pin"/></svg></span><span class="section-title">אזורים מומלצים</span><div class="section-line"></div></div>
   <div class="ship-card">
     <div class="ship-card-header"><span class="ship-emoji-sm">⚓</span><div><div class="ship-name">Port Vell / Barceloneta</div><div class="ship-sub">הכי קרוב לטרמינל הקרוז</div></div></div>
     <div class="ship-desc">כ-10 דקות מונית לנמל. קרוב לחוף ולים, אך מרוחק יחסית משאר האטרקציות בעיר.</div>
@@ -1163,7 +1238,7 @@
     <div class="ship-desc">מרכז העיר ההיסטורי, קרוב ברגל לחוף ברצלונטה ולשוק בוקריה. הכי נוח לטיולי הרגל של יום 2 (סגרדה פמיליה, פארק גואל).</div>
   </div>
 
-  <div class="section-header"><span class="section-flag">🛏️</span><span class="section-title">דוגמאות למלונות (לבדיקה)</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-bed"/></svg></span><span class="section-title">דוגמאות למלונות (לבדיקה)</span><div class="section-line"></div></div>
   <div class="ship-card">
     <div class="ship-desc">
     <b>Eurostars Grand Marina</b> – המלון הקרוב ביותר לטרמינל הקרוז, 5 כוכבים, נוח ליום העלייה.<br><br>
@@ -1183,32 +1258,34 @@
 <!-- ===== CHECKLIST PAGE ===== -->
 <div id="page-checklist" class="page">
   <div class="calc-header">
-    <h2>✅ צ'ק-ליסט לפני הטיול</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-clipboard"/></svg></div>
+    <h2>צ'ק-ליסט לפני הטיול</h2>
     <p>הסימונים נשמרים אוטומטית במכשיר שלכם</p>
   </div>
 
-  <div class="section-header"><span class="section-flag">🛂</span><span class="section-title">מסמכים וביטוח</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-passport"/></svg></span><span class="section-title">מסמכים וביטוח</span><div class="section-line"></div></div>
   <div class="price-card" id="chk-docs"></div>
 
-  <div class="section-header"><span class="section-flag">💳</span><span class="section-title">כספים ותשלומים</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-card"/></svg></span><span class="section-title">כספים ותשלומים</span><div class="section-line"></div></div>
   <div class="price-card" id="chk-money"></div>
 
-  <div class="section-header"><span class="section-flag">🧳</span><span class="section-title">לפני שיוצאים מהבית</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-suitcase"/></svg></span><span class="section-title">לפני שיוצאים מהבית</span><div class="section-line"></div></div>
   <div class="price-card" id="chk-pack"></div>
 
-  <div class="section-header"><span class="section-flag">📲</span><span class="section-title">ברשת – לפני ההפלגה</span><div class="section-line"></div></div>
+  <div class="section-header"><span class="section-flag"><svg class="icon"><use href="#i-phone"/></svg></span><span class="section-title">ברשת – לפני ההפלגה</span><div class="section-line"></div></div>
   <div class="price-card" id="chk-online"></div>
 </div>
 
 <!-- ===== PRACTICAL INFO PAGE ===== -->
 <div id="page-info" class="page">
   <div class="calc-header">
-    <h2>ℹ️ מידע מעשי</h2>
+    <div class="head-icon"><svg class="icon"><use href="#i-info"/></svg></div>
+    <h2>מידע מעשי</h2>
     <p>כל מה שצריך לדעת ולהכין לפני הטיול</p>
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">🛂</span><span class="info-card-title">מסמכים</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-passport"/></svg></span><span class="info-card-title">מסמכים</span></div>
     <div class="info-card-body">
       <ul>
         <li>דרכון בתוקף של 6 חודשים לפחות ממועד החזרה לישראל.</li>
@@ -1220,21 +1297,21 @@
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">✈️</span><span class="info-card-title">טיסות</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-plane"/></svg></span><span class="info-card-title">טיסות</span></div>
     <div class="info-card-body">
       אל על LY393 הלוך (2/7, 05:45→09:25) ו-LY392 חזור (11/7 22:35→12/7 03:40), הוזמנו דרך איסתא/Beyond, פנייה #1507941. פרטים מלאים, כבודה והסעות מהשדה — בלשונית "🛫 הגעה לנמל".
     </div>
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">💶</span><span class="info-card-title">מטבע ותשלומים</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-coin"/></svg></span><span class="info-card-title">מטבע ותשלומים</span></div>
     <div class="info-card-body">
       המטבע בספרד ואיטליה הוא <b>אירו (€)</b>. על הספינה עצמה כל הרכישות (משקאות, חנויות, טיפים) מחויבות בכרטיס האשראי שמקושר לחשבון הקרוז, בדולרים ($). מומלץ להודיע לחברת האשראי מראש על נסיעה לחו"ל.
     </div>
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">🧳</span><span class="info-card-title">אריזה</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-suitcase"/></svg></span><span class="info-card-title">אריזה</span></div>
     <div class="info-card-body">
       <ul>
         <li>בגדי ים, כובע, קרם הגנה – יש שני ימי ים ובריכות רבות.</li>
@@ -1247,14 +1324,14 @@
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">📶</span><span class="info-card-title">אינטרנט וסלולר</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-wifi"/></svg></span><span class="info-card-title">אינטרנט וסלולר</span></div>
     <div class="info-card-body">
       חבילת האינטרנט של הספינה (VOOM) נרכשת בנפרד או כלולה בחבילות מסוימות. מומלץ לבדוק eSIM בינלאומי לימי היבשה בברצלונה/איטליה, מכיוון שכיסוי סלולרי בים אינו זמין.
     </div>
   </div>
 
   <div class="info-card">
-    <div class="info-card-header"><span class="info-card-emoji">🆘</span><span class="info-card-title">חירום</span></div>
+    <div class="info-card-header"><span class="info-card-emoji"><svg class="icon"><use href="#i-lifering"/></svg></span><span class="info-card-title">חירום</span></div>
     <div class="info-card-body">
       מספר חירום כללי בספרד ובאיטליה: <b>112</b>. על הספינה – פנייה למוקד שירות הלקוחות (Guest Services) הזמין 24/7 בכל שכונה מרכזית.
     </div>
