@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קרוז ים תיכון 2027 – Legend of the Seas</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
   :root {
     /* neutral ground -- signage plate & panel */
     --bg: #F2F5F6;
     --card: #FFFFFF;
     --panel-alt: #EBEFF1;
-    --text: #10222E;
+    --panel-flat: #E4EBEE;
+    --text: #0D1F2C;
     --sub: #5C6E77;
     --desc: #3D525C;
     --border: #D8E0E3;
@@ -25,20 +26,21 @@
     --navtext: #A9C2D2;
 
     /* one committed accent: safety signage orange */
-    --accent: #FF7A1A;
+    --accent: #FF6A1A;
     --accent2: #FFB088;
-    --accent-text: #B04B00;
-    --accent-tint: rgba(255,122,26,0.10);
+    --accent-text: #A84200;
+    --accent-tint: rgba(255,106,26,0.11);
 
     /* semantic wayfinding colors */
-    --time: #B04B00;
+    --time: #A84200;
     --blue: #0A6FA8;
     --green: #0E7A4E;
-    --gold: #10222E;
+    --gold: #171310;
     --caution: #FFC300;
 
-    --radius: 10px;
-    --radius-sm: 7px;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --radius-lg: 18px;
     --shadow-sm: 0 1px 2px rgba(10,30,42,0.08), 0 1px 1px rgba(10,30,42,0.06);
     --shadow-md: 0 6px 16px rgba(10,30,42,0.10), 0 2px 4px rgba(10,30,42,0.07);
     --shadow-lg: 0 16px 36px rgba(10,30,42,0.16), 0 4px 10px rgba(10,30,42,0.08);
@@ -51,15 +53,21 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
   body {
-    font-family: 'IBM Plex Sans Hebrew', 'Heebo', sans-serif;
+    font-family: 'Rubik', 'Arial Hebrew', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .icon { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: inline-block; flex-shrink: 0; }
   .icon-fill-dot { fill: currentColor; stroke: none; }
+
+  button, input { font-family: inherit; }
+  button { transition: transform 0.15s cubic-bezier(0.16,1,0.3,1), background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+  button:active, a:active { transform: scale(0.96); }
 
   /* WIDE BACKDROP + CENTERED APP FRAME (tablet/desktop) */
   .app-shell {
@@ -91,35 +99,39 @@
     .addon-grid { grid-template-columns: repeat(4, 1fr); }
   }
 
-  /* TAB NAV -- deck directory board */
+  /* TAB NAV -- raised segment dock */
   .tab-nav {
     position: sticky; top: 0; z-index: 100;
     background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
-    display: flex;
+    display: flex; align-items: flex-end;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: var(--navy3) transparent;
-    padding: 8px 8px 0;
-    gap: 1px;
-    border-bottom: 3px solid var(--accent);
+    padding: 10px 8px 0;
+    gap: 2px;
   }
   .tab-nav::-webkit-scrollbar { height: 4px; }
   .tab-nav::-webkit-scrollbar-thumb { background: var(--navy3); border-radius: 4px; }
   .tab-btn {
-    flex: 0 0 auto; padding: 8px 12px 9px;
-    font-family: 'IBM Plex Sans Hebrew', sans-serif;
-    font-size: 10.5px; font-weight: 600; letter-spacing: 0.2px;
-    color: var(--navtext); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex: 0 0 auto; padding: 9px 12px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0;
+    color: var(--navtext); background: none; border: none; cursor: pointer;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    white-space: nowrap; position: relative; margin-bottom: -3px;
+    white-space: nowrap; position: relative;
   }
-  .tab-btn .icon { width: 18px; height: 18px; }
+  .tab-btn .icon { width: 19px; height: 19px; }
   .tab-btn:hover { background: rgba(255,255,255,0.06); color: #FFFFFF; }
-  .tab-btn.active { color: #FFFFFF; border-color: var(--accent); }
+  .tab-btn.active {
+    color: var(--text); background: var(--bg);
+    transform: translateY(0);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  }
+  .tab-btn.active:active { transform: scale(0.97); }
   @media (hover: hover) {
-    .tab-btn.active:hover { background: rgba(255,255,255,0.04); }
+    .tab-btn.active:hover { background: var(--bg); }
   }
 
   /* PAGES */
@@ -127,42 +139,51 @@
   .page.active { display: block; animation: panelIn 0.28s cubic-bezier(0.16,1,0.3,1); }
   @keyframes panelIn { from { opacity: 0; transform: translateY(5px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  /* HERO -- muster / wayfinding plate */
+  /* HERO -- muster / wayfinding plate, asymmetric masthead */
   .hero {
     background: linear-gradient(160deg, var(--navy3) 0%, var(--navy2) 45%, var(--navy) 100%);
-    padding: 34px 20px 26px; text-align: center;
+    padding: 30px 20px 24px; text-align: right;
     position: relative; overflow: hidden;
   }
   .hero::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 12% 15%, rgba(255,255,255,0.08) 0%, transparent 45%);
-    pointer-events: none;
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle at 12% 15%, rgba(255,255,255,0.08) 0%, transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
   }
+  .hero-bg-ship { position: absolute; left: -34px; bottom: -30px; width: 200px; height: 200px; color: rgba(255,255,255,0.07); pointer-events: none; transform: rotate(-8deg); }
   .hero::after {
     content: ''; position: absolute; top: 0; left: 0;
-    border-style: solid; border-width: 0 46px 46px 0; border-color: transparent var(--accent) transparent transparent;
-    opacity: 0.9;
+    border-style: solid; border-width: 0 40px 40px 0; border-color: transparent var(--accent) transparent transparent;
+    opacity: 0.95;
   }
-  .hero-flag { font-size: 26px; letter-spacing: 8px; margin-bottom: 10px; position: relative; }
-  .hero h1 { font-size: clamp(21px, 5.2vw, 28px); font-weight: 700; letter-spacing: -0.2px; color: #FFFFFF; position: relative; }
-  .hero p { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--navtext); margin-top: 7px; position: relative; letter-spacing: 0.2px; }
-  .hero-tags { display: flex; justify-content: center; gap: 7px; margin-top: 15px; flex-wrap: wrap; position: relative; }
+  .hero-flag { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--navtext); margin-bottom: 12px; position: relative; font-family: 'IBM Plex Mono', monospace; }
+  .hero h1 { font-size: clamp(28px, 8vw, 40px); font-weight: 900; line-height: 1.05; color: #FFFFFF; position: relative; }
+  .hero p { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 500; color: var(--navtext); margin-top: 9px; position: relative; letter-spacing: 0.2px; }
+  .hero-tags { display: flex; justify-content: flex-start; gap: 7px; margin: 17px -20px 0; padding: 0 20px; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; position: relative; }
+  .hero-tags::-webkit-scrollbar { display: none; }
   .tag {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.22);
     color: #FFFFFF; font-size: 10.5px; font-weight: 600;
     padding: 5px 10px; border-radius: var(--radius-sm);
-    position: relative;
+    position: relative; white-space: nowrap; flex-shrink: 0;
   }
 
-  /* INFO BAR -- ruled instrument panel */
+  /* INFO BAR -- ticket-stub strip */
   .info-bar {
     background: var(--card);
-    padding: 15px 20px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px;
-    border-top: 1px solid var(--border);
+    padding: 15px 0 16px;
+    display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity;
+    scrollbar-width: none; border-top: 1px solid var(--border);
   }
-  .info-item { display: flex; flex-direction: column; gap: 3px; }
+  .info-bar::-webkit-scrollbar { display: none; }
+  .info-item {
+    display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto;
+    min-width: 130px; padding: 0 18px; scroll-snap-align: start;
+    border-left: 1px dashed var(--border-strong);
+  }
+  .info-item:last-child { border-left: none; }
   .info-label { font-size: 9.5px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
   .info-value { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.35; font-variant-numeric: tabular-nums; }
   .info-link { font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; }
@@ -281,7 +302,7 @@
   .stat-num { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
   .stat-label { font-size: 9px; color: var(--sub); margin-top: 4px; line-height: 1.35; font-weight: 500; }
 
-  .ship-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; padding: 16px 18px; }
+  .ship-card { margin: 0 16px 12px; background: var(--panel-flat); border-radius: var(--radius-lg); overflow: hidden; padding: 17px 19px; }
   .ship-card-header { display: flex; gap: 11px; align-items: center; margin-bottom: 8px; }
   .ship-emoji-sm { font-size: 23px; flex-shrink: 0; }
   .ship-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
@@ -291,13 +312,13 @@
   .ship-tag { font-size: 10px; font-weight: 600; color: var(--blue); background: rgba(10,111,168,0.1); border: 1px solid rgba(10,111,168,0.25); padding: 3px 8px; border-radius: var(--radius-sm); }
 
   /* NEIGHBORHOOD DETAIL CARD */
-  .nb-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .nb-card { margin: 0 16px 12px; background: var(--panel-flat); border-radius: var(--radius-lg); padding: 17px 19px; }
   .nb-label { font-size: 10px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.8px; }
   .nb-name { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 4px; }
   .nb-deck { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--sub); margin-top: 3px; }
   .nb-desc { font-size: 12.5px; color: var(--desc); line-height: 1.65; margin-top: 9px; }
   .nb-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
-  .nb-list-item { font-size: 11.5px; color: var(--text); background: var(--panel-alt); border-radius: var(--radius-sm); padding: 7px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nb-list-item { font-size: 11.5px; color: var(--text); background: var(--card); border-radius: var(--radius-sm); padding: 7px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .nb-list-item::after { content: '●'; color: var(--accent); font-size: 8px; }
   .nb-audience { display: inline-block; margin-top: 11px; font-size: 10px; font-weight: 700; color: var(--green); background: rgba(14,122,78,0.1); border: 1px solid rgba(14,122,78,0.3); padding: 4px 10px; border-radius: var(--radius-sm); }
 
@@ -313,11 +334,11 @@
   .addon-label { font-size: 11px; font-weight: 700; color: var(--sub); display: block; margin-bottom: 5px; }
   .addon-input {
     width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); background: var(--panel-alt);
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); background: var(--card);
     transition: border-color 0.15s ease;
   }
   .addon-input:focus { outline: none; border-color: var(--accent); }
-  .addon-item { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-top: 1px solid var(--border); cursor: pointer; }
+  .addon-item { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-top: 1px solid var(--border-strong); cursor: pointer; }
   .addon-item:first-of-type { border-top: none; }
   .addon-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; cursor: pointer; }
   .addon-item-text { flex: 1; min-width: 0; }
@@ -329,7 +350,7 @@
   .addon-total-val { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
 
   /* PRICE CARD (paid tab) */
-  .price-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .price-card { margin: 0 16px 12px; background: var(--panel-flat); border-radius: var(--radius-lg); padding: 17px 19px; }
   .price-card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 10px; margin-bottom: 5px; }
   .price-name { font-size: 14px; font-weight: 700; color: var(--text); flex: 1 1 160px; min-width: 0; line-height: 1.4; }
   .price-tag { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--accent-text); white-space: nowrap; background: var(--accent-tint); padding: 2px 8px; border-radius: var(--radius-sm); font-variant-numeric: tabular-nums; }
@@ -337,7 +358,7 @@
   .price-total { font-size: 10.5px; color: var(--sub); margin-top: 8px; font-weight: 600; }
 
   /* FREE / INCLUDED LIST (free tab) */
-  .free-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .free-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--border-strong); }
   .free-item:first-of-type { border-top: none; }
   .free-item-name { font-size: 12.5px; font-weight: 600; color: var(--text); flex: 1 1 160px; min-width: 0; }
   .free-item-note { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
@@ -374,9 +395,9 @@
   .port-rec b { color: var(--green); }
 
   /* PRACTICAL INFO PAGE */
-  .info-card { margin: 0 16px 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .info-card { margin: 0 16px 12px; background: var(--panel-flat); border-radius: var(--radius-lg); padding: 17px 19px; }
   .info-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-  .info-card-emoji { width: 30px; height: 30px; border-radius: var(--radius-sm); background: var(--panel-alt); color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .info-card-emoji { width: 30px; height: 30px; border-radius: var(--radius-sm); background: var(--card); color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .info-card-emoji .icon { width: 16px; height: 16px; }
   .info-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
   .info-card-body { font-size: 12.5px; color: var(--desc); line-height: 1.75; }
@@ -443,7 +464,8 @@
 <div id="page-trip" class="page active">
 
   <div class="hero">
-    <div class="hero-flag">🇪🇸 🚢 🇮🇹</div>
+    <svg class="hero-bg-ship"><use href="#i-ship"/></svg>
+    <div class="hero-flag">ES → IT · MEDITERRANEAN</div>
     <h1>קרוז ים תיכון 2027</h1>
     <p>2–12 יולי 2027 • ברצלונה • 7 לילות בים</p>
     <div class="hero-tags">
